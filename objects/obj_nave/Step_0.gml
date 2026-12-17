@@ -15,3 +15,10 @@ if (turbo) {
 
 x += mover_x * vel_atual;
 y += mover_y * vel_atual;
+
+x = clamp(x, 0, room_width);
+y = clamp(y, 0, room_height);
+
+if(keyboard_check_pressed(vk_space)){
+	instance_create_layer(x, y, "Instances", obj_tiro);
+}
