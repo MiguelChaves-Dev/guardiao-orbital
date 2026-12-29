@@ -1,6 +1,7 @@
 image_angle += vel_giro;
-y += velocidade;
+x += dir_x * velocidade
+y += dir_y * velocidade;
 
-if (room_height +64 < y){
+if (room_height +64 < y  || room_width + 64 < x || -64 > x){
 	instance_destroy();
 }

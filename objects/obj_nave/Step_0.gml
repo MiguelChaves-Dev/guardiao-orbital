@@ -13,12 +13,30 @@ if (turbo) {
 	vel_atual = velocidadeTurbo;
 }
 
-x += mover_x * vel_atual;
-y += mover_y * vel_atual;
+//Normalização do vetor antes de aplicar a velocidade dele
+var tamanho = sqrt(mover_x * mover_x + mover_y * mover_y);
+
+if (tamanho > 0){
+	mover_x /= tamanho;
+	mover_y /= tamanho;
+
+	x += mover_x * vel_atual;
+	y += mover_y * vel_atual;
+}
 
 x = clamp(x, 0, room_width);
 y = clamp(y, 0, room_height);
 
-if(keyboard_check_pressed(vk_space)){
+if(keyboard_check(vk_space) && pode_atirar){
 	instance_create_layer(x, y, "Instances", obj_tiro);
+	pode_atirar = false;
+	alarm[1] = round(game_get_speed(gamespeed_fps) * 0.25);
+}
+
+if(invencivel){
+	if(alarm[0] % 10 < 5){
+		image_alpha = 0.3;
+	} else {
+		image_alpha = 1;
+	}
 }
