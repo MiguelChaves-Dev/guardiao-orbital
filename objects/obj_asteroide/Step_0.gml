@@ -3,5 +3,5 @@ x += dir_x * velocidade
 y += dir_y * velocidade;
 
 if (room_height +64 < y  || room_width + 64 < x || -64 > x){
-	instance_destroy();
+	instance_destroy();	
 }
