@@ -23,7 +23,13 @@ if (tamanho > 0){
 	x += mover_x * vel_atual;
 	y += mover_y * vel_atual;
 }
-
+if(cima){
+	sprite_index = spr_nave_cima;
+} else if(baixo){
+	sprite_index = spr_nave_baixo;
+} else {
+	sprite_index = spr_nave_parada;
+}
 x = clamp(x, 0, room_width);
 y = clamp(y, 0, room_height);
 

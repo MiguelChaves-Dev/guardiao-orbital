@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_nave",
-    "path":"sprites/spr_nave/spr_nave.yy",
+    "name":"spr_nave_parada",
+    "path":"sprites/spr_nave_parada/spr_nave_parada.yy",
   },
   "spriteMaskId":null,
   "visible":true,
